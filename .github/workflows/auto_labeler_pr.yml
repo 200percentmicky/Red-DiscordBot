@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   label_pull_requests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Apply Type Label
         uses: actions/labeler@v4
@@ -25,3 +25,9 @@ jobs:
         uses: Jackenmen/label-doconly-changes@v1
         env:
           LDC_LABELS: Docs-only
+          LDC_HOOK_UNCONDITIONAL__ALLOWED_FILES: |-
+            # default list of unconditionally allowed files
+            *.rst
+            *.md
+            # Red-specific includes
+            docs/.resources/*
